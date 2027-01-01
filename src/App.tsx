@@ -9,6 +9,7 @@ import {
   CircleHelp,
   ExternalLink,
   GraduationCap,
+  Globe2,
   Heart,
   History,
   Home,
@@ -31,6 +32,8 @@ import {
   type Language,
 } from "./data/content";
 import { Button, Card, Chip } from "./components/ui";
+import { ResourceLibrary } from "./components/ResourceLibrary";
+import { resourceTitle, resourceLinkDetail } from "./data/resources";
 import { cn } from "./lib/utils";
 import logo from "./assets/linguaflow-family-logo.png";
 import familyTutoring from "./assets/family/family-tutoring.jpg";
@@ -46,6 +49,7 @@ import academySchool from "./assets/academy/school.jpg";
 type Page =
   | "today"
   | "reading"
+  | "resources"
   | "writing"
   | "activities"
   | "understand"
@@ -57,6 +61,7 @@ type Page =
   | "privacy";
 const labels: Record<Language, Record<string, string>> = {
   en: {
+    resources: "Resources",
     today: "Today",
     reading: "Help with reading",
     writing: "Help with writing",
@@ -93,6 +98,7 @@ const labels: Record<Language, Record<string, string>> = {
     language: "Language",
   },
   es: {
+    resources: "Recursos",
     today: "Hoy",
     reading: "Ayuda con la lectura",
     writing: "Ayuda con la escritura",
@@ -129,6 +135,7 @@ const labels: Record<Language, Record<string, string>> = {
     language: "Idioma",
   },
   zh: {
+    resources: "学习资源",
     today: "今天",
     reading: "阅读支持",
     writing: "写作支持",
@@ -161,6 +168,7 @@ const labels: Record<Language, Record<string, string>> = {
     language: "语言",
   },
   ko: {
+    resources: "학습 자료",
     today: "오늘",
     reading: "읽기 도움",
     writing: "쓰기 도움",
@@ -201,12 +209,14 @@ const nav = [
   { id: "understand", icon: Heart },
   { id: "school", icon: School },
   { id: "academy", icon: GraduationCap },
+  { id: "resources", icon: Globe2 },
 ] as const;
 const navigationLabels: Record<
   Language,
   Record<(typeof nav)[number]["id"], string>
 > = {
   en: {
+    resources: "Resources",
     today: "Start here",
     activities: "Learn together",
     understand: "Understand my child",
@@ -214,6 +224,7 @@ const navigationLabels: Record<
     academy: "Support their learning",
   },
   es: {
+    resources: "Recursos",
     today: "Empiece aquí",
     activities: "Aprender juntos",
     understand: "Comprender a mi hijo",
@@ -221,6 +232,7 @@ const navigationLabels: Record<
     academy: "Apoyar su aprendizaje",
   },
   zh: {
+    resources: "学习资源",
     today: "从这里开始",
     activities: "一起学习",
     understand: "了解我的孩子",
@@ -228,6 +240,7 @@ const navigationLabels: Record<
     academy: "支持孩子学习",
   },
   ko: {
+    resources: "학습 자료",
     today: "여기서 시작",
     activities: "함께 배우기",
     understand: "우리 아이 이해하기",
@@ -364,6 +377,7 @@ function readRoute() {
     [
       "today",
       "reading",
+      "resources",
       "writing",
       "activities",
       "understand",
@@ -521,7 +535,7 @@ function App() {
             </span>
           </button>
           <nav
-            className="ml-4 hidden flex-1 items-center justify-center gap-1 lg:flex"
+            className="ml-4 hidden flex-1 items-center justify-center gap-1 xl:flex"
             aria-label={
               lang === "en"
                 ? "Main navigation"
@@ -566,7 +580,7 @@ function App() {
           </label>
           <button
             onClick={() => setMenu(!menu)}
-            className="grid size-11 place-items-center rounded-full hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/20 lg:hidden"
+            className="grid size-11 place-items-center rounded-full hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/20 xl:hidden"
             aria-label={
               lang === "en"
                 ? menu
@@ -591,7 +605,7 @@ function App() {
         </div>
         {menu && (
           <nav
-            className="border-t border-stone-200 bg-white p-3 lg:hidden"
+            className="border-t border-stone-200 bg-white p-3 xl:hidden"
             aria-label={
               lang === "en"
                 ? "Mobile navigation"
@@ -745,6 +759,7 @@ function PageContent({
         recentIds={recentIds}
       />
     );
+  if (page === "resources") return <ResourceLibrary lang={lang} preferredAge={preferredAge} />;
   if (page === "reading")
     return <LiteracyPath kind="reading" lang={lang} select={select} go={go} preferredAge={preferredAge} />;
   if (page === "writing")
@@ -1334,7 +1349,12 @@ function LaunchToday({
                 ? "今天我们能如何帮助您？"
                 : lang === "es" ? "¿Cómo podemos ayudar hoy?" : "오늘 어떤 도움을 드릴까요?"}
           </h2>
-          <div className="mt-6 grid gap-3 md:grid-cols-2">
+          <a href="#/resources" className="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-teal-100 bg-teal-50 p-5 shadow-sm transition hover:border-teal-300 md:p-6">
+            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white text-teal-700"><Globe2 size={23} aria-hidden="true" /></span>
+            <span className="min-w-0 flex-1"><strong className="block text-lg text-stone-800">{resourceTitle[lang]}</strong><span className="mt-1 block text-sm leading-6 text-stone-600">{resourceLinkDetail[lang]}</span></span>
+            <ArrowRight size={22} className="shrink-0 text-teal-700" aria-hidden="true" />
+          </a>
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
             <PathButton
               icon={BookOpen}
               title={
